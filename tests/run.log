@@ -1,0 +1,5 @@
+INFO:root:出错了：[Errno 2] No such file or directory: '不存在的.txt'
+2026-12-12 12:14:39,176 INFO 出错了：[Errno 2] No such file or directory: '不存在的.txt'
+2026-12-12 12:15:21,913 INFO 出错了：[Errno 2] No such file or directory: '不存在的.txt'
+2026-12-12 13:03:46,259-INFO-出错了的：[Errno 2] No such file or directory: '不存在的.txt'
+2026-12-12 13:04:01,698-INFO-出错了的：[Errno 2] No such file or directory: '不存在的.txt'

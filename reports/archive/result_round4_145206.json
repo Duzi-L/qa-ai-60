@@ -1,0 +1,44 @@
+[
+    {
+        "name": "test_api[case0]",
+        "passed": true,
+        "duration": 19.687,
+        "error": ""
+    },
+    {
+        "name": "test_api[case1]",
+        "passed": true,
+        "duration": 19.55,
+        "error": ""
+    },
+    {
+        "name": "test_api[case2]",
+        "passed": true,
+        "duration": 18.671,
+        "error": ""
+    },
+    {
+        "name": "test_api[case3]",
+        "passed": true,
+        "duration": 19.091,
+        "error": ""
+    },
+    {
+        "name": "test_api[case4]",
+        "passed": false,
+        "duration": 22.469,
+        "error": "case = {'name': '访问posts/1', 'method': 'GET', 'path': '/preferences', 'expect_status': 200}\ncfg = {'base_url': 'https://jsonplaceholder.typicode.com', 'timeout': 9}\n\n    @pytest.mark.parametrize(\"case\", cases)\n    def test_api(case, cfg):\n        # 1. 处理斜杠拼接\n        url = cfg[\"base_url\"].rstrip(\"/\") + \"/\" + case[\"path\"].lstrip(\"/\")\n    \n        # 2. 动态发请求\n        r = requests.request(method=case[\"method\"], url=url, timeout=cfg[\"timeout\"])\n    \n        # 3. 失败时把服务器返回的内容也打印出来，方便排查\n>       assert r.status_code == case[\"expect_status\"], \\\n            f\"用例【{case['name']}】失败！期望: {case['expect_status']}，实际: {r.status_code}，返回内容: {r.text}\"\nE       AssertionError: 用例【访问posts/1】失败！期望: 200，实际: 404，返回内容: {}\nE       assert 404 == 200\nE        +  where 404 = <Response [404]>.status_code\n\ntests\\test_api.py:17: AssertionError"
+    },
+    {
+        "name": "test_a",
+        "passed": true,
+        "duration": 0.001,
+        "error": ""
+    },
+    {
+        "name": "test_api",
+        "passed": true,
+        "duration": 19.18,
+        "error": ""
+    }
+]

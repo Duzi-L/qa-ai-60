@@ -1,0 +1,31 @@
+[
+  {
+  "name": "访问首页",
+  "method": "GET",
+  "path": "/",
+  "expect_status": 200
+  },
+  {
+  "name": "访问users1",
+  "method": "GET",
+  "path": "/users/1",
+  "expect_status": 200
+  },
+  {
+  "name": "访问users2",
+  "method": "GET",
+  "path": "/users/1",
+  "expect_status": 200
+  },
+  {
+  "name": "访问posts",
+  "method": "GET",
+  "path": "/posts",
+  "expect_status": 200
+  },
+  {"name": "访问posts/1",
+  "method": "GET",
+  "path": "posts/1",
+  "expect_status": 200
+  }
+]
