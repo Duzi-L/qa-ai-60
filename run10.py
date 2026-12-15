@@ -31,9 +31,26 @@ for i in range(1, 11):
     )
 
     # 解析最后一行汇总，比如 "5 passed in 1.23s" 或 "1 failed, 4 passed in 2.34s"
-    last_line = [line for line in proc.stdout.splitlines() if line.strip()][-1]
-    # 简单判断是否全绿
-    all_passed = ("failed" not in last_line and "error" not in last_line)
+    for i in range(1, 11):
+    print(f"\n========== 第 {i} 次运行 ==========")
+
+    proc = subprocess.run(
+        ["python", "-m", "pytest", "tests/", "-q"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace"
+    )
+   
+   # 解析最后一行的内容
+    lines = [line for line in (proc.stdout or "").splitlines() if line.strip()]
+    last_line = lines[-1] if lines else ""
+    
+    # 以退出码判断是否通过
+    all_passed = (proc.returncode == 0)
+    
+    # 打印最后一行内容
+    print(f"第 {i} 次结果：{last_line or '无输出'}")
 
     # 读取 result.json 统计
     passed = failed = error = 0
