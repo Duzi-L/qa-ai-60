@@ -3,6 +3,8 @@ import json     #解析json配置文件和返回数据
 import logging  #记录运行日志（替换print，把证据留存下来）
 import time     #暂停程序，用于重试机制中的“等待”
 
+# 这是一行故意改动的测试注释
+
 #  配置日志系统
 logging.basicConfig(
     filename="api.log",               # 日志写入当前目录的api.log文件
