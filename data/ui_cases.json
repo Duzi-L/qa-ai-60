@@ -1,0 +1,32 @@
+[
+  {
+    "name": "UI_新增待办",
+    "action": "add",
+    "text": "买牛奶",
+    "expect_fail": false
+  },
+  {
+    "name": "UI_勾选完成",
+    "action": "check",
+    "text": "写测试用例",
+    "expect_fail": false
+  },
+  {
+    "name": "UI_删除待办",
+    "action": "delete",
+    "text": "临时待办",
+    "expect_fail": false
+  },
+  {
+    "name": "UI_空输入",
+    "action": "empty",
+    "text": "",
+    "expect_fail": true
+  },
+  {
+  "name": "UI_空输入预期失败",
+  "action": "expect_fail",
+  "text": "",
+  "expect_fail": true
+}
+]

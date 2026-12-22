@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Todo Demo</title></head>
+<body>
+  <input id="todo-input" placeholder="What needs to be done?">
+  <ul class="todo-list"></ul>
+
+  <script>
+    const input = document.getElementById("todo-input");
+    const list = document.querySelector(".todo-list");
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && input.value.trim()) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <input type="checkbox">
+          <span>${input.value}</span>
+          <button aria-label="Delete" class="destroy"></button>
+        `;
+        li.querySelector(".destroy").addEventListener("click", () => li.remove());
+        list.appendChild(li);
+        input.value = "";
+      }
+    });
+  </script>
+</body>
+</html>

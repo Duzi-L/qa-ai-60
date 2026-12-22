@@ -1,31 +1,10 @@
 [
-  {
-  "name": "访问首页",
-  "method": "GET",
-  "path": "/",
-  "expect_status": 200
-  },
-  {
-  "name": "访问users1",
-  "method": "GET",
-  "path": "/users/1",
-  "expect_status": 200
-  },
-  {
-  "name": "访问users2",
-  "method": "GET",
-  "path": "/users/1",
-  "expect_status": 200
-  },
-  {
-  "name": "访问posts",
-  "method": "GET",
-  "path": "/posts",
-  "expect_status": 200
-  },
-  {"name": "访问posts/1",
-  "method": "GET",
-  "path": "posts/1",
-  "expect_status": 200
-  }
+  {"name": "获取帖子1", "method": "GET", "path": "/posts/1", "expect_status": 200},
+  {"name": "获取用户1", "method": "GET", "path": "/users/1", "expect_status": 200},
+  {"name": "获取评论1", "method": "GET", "path": "/comments/1", "expect_status": 200},
+  {"name": "获取相册1", "method": "GET", "path": "/albums/1", "expect_status": 200},
+  {"name": "获取照片1", "method": "GET", "path": "/photos/1", "expect_status": 200},
+  {"name": "获取待办1", "method": "GET", "path": "/todos/1", "expect_status": 200},
+  {"name": "获取不存在的帖子", "method": "GET", "path": "/posts/999999", "expect_status": 404},
+  {"name": "获取不存在的用户", "method": "GET", "path": "/users/999999", "expect_status": 404}
 ]
