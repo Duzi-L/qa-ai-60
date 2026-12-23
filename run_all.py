@@ -13,9 +13,14 @@ os.chdir(BASE_DIR)
 
 _RUN_ID = time.strftime("%Y%m%d-%H%M%S")
 
-# 读配置文件
+# 先读公告配置文件
 with open("config.json", "r", encoding="utf-8") as f:
     cfg = json.load(f)
+# 如果存在Local配置,就合并覆盖公共项
+if os.path.exists("config.local.json"):
+    with open("config.local.json","r",encoding="utf-8") as f:
+        local_cfg = json.load(f)
+    cfg.update(local_cfg)
 # 取门禁阈值min_pass_rate，没有就用默认 0.9
 min_pass_rate = cfg.get("min_pass_rate", 0.9)
 

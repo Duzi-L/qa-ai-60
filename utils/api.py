@@ -15,10 +15,13 @@ logging.basicConfig(
 )
 logging.info("===日志模块加载成功===")
 
-#  正确读取全局配置（注意 open 和 f）
+#  正确读取公共全局配置（注意 open 和 f）
 with open("config.json", "r", encoding="utf-8") as f:
     cfg = json.load(f)
-
+# 如果存在本地配置，替换取本地的配置
+if os.path.exists("config.local.json"):
+    with open("config.local.json", "r", encoding="utf-8") as f:
+        cfg.update(json.load(f))
 #  创建全局 Session
 s = requests.Session()
 
