@@ -18,3 +18,7 @@ __pycache__/
 *.key
 *.pem
 config.local.json
+
+run_summary.txt
+run_all_before48.py
+tests/manual_todo.py
